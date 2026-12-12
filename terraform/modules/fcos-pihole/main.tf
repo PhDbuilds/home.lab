@@ -21,13 +21,13 @@ resource "proxmox_virtual_environment_vm" "pihole" {
   #boot_order = ["net0", "scsi0"]
 
   cpu {
-    cores   = 2
+    cores   = 1
     sockets = 1
     type    = "host"
   }
 
   memory {
-    dedicated = 4096
+    dedicated = 580
   }
 
   disk {
@@ -48,5 +48,9 @@ resource "proxmox_virtual_environment_vm" "pihole" {
 
   operating_system {
     type = "l26"
+  }
+
+  lifecycle {
+    ignore_changes = [started, clone]
   }
 }
