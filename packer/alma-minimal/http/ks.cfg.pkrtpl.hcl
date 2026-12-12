@@ -14,7 +14,7 @@ timesource --ntp-server=pool.ntp.org
 # Network — DHCP during build (on vmbr0)
 network --bootproto=dhcp --device=link --activate --onboot=yes
 
-rootpw --plaintext packer
+rootpw --plaintext ${root_password}
 
 # Partitioning
 clearpart --all --initlabel

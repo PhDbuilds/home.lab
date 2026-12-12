@@ -15,7 +15,7 @@ variable "proxmox_node" {
 
 variable "vm_id" {
   type = number
-  default = 9001
+  default = 9000
 }
 
 variable "storage_pool" {
@@ -36,6 +36,12 @@ variable "proxmox_url" {
 
 variable "proxmox_api_token" {
   type = string
+}
+
+variable "root_password" {
+  type = string
+  sensitive = true
+  description = "Temp root password used during the build"
 }
 
 # SOURCE
@@ -87,10 +93,18 @@ source "proxmox-iso" "alma-minimal-golden" {
   }
 
   ssh_username         = "root"
-  ssh_password = "packer"
+  ssh_password = var.root_password
   ssh_timeout = "20m"
 
-  http_directory = "./http"
+  http_port_min = 8313
+  http_port_max = 8313
+
+  http_content = {
+  "/ks.cfg" = templatefile("${path.root}/http/ks.cfg.pkrtpl.hcl", {
+    root_password = var.root_password
+  })
+  }
+
 
   boot_command = [
     "<wait><up><wait3>",
@@ -121,14 +135,21 @@ build {
       "cp /tmp/ansible.pub /home/ansible/.ssh/authorized_keys",
       "chown -R ansible:ansible /home/ansible/.ssh",
       "chmod 700 /home/ansible/.ssh",
-      "chmod 600 /home/ansible/.ssh/authorized_keys"
+      "chmod 600 /home/ansible/.ssh/authorized_keys",
+      "echo 'ansible ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/ansible",
+      "chmod 440 /etc/sudoers.d/ansible",
+      "visudo -cf /etc/sudoers.d/ansible"
     ]
   }
 
   provisioner "shell" {
     inline = [
+      "rm -f /etc/ssh/sshd_config.d/99-packer.conf",
+      "rm -f /root/anaconda-ks.cfg /root/original-ks.cfg /root/ks-post.log",
+      "passwd -l root",
       "cloud-init clean --logs",
       "sync"
+
     ]
   }
 }
