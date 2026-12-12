@@ -20,7 +20,7 @@ resource "proxmox_virtual_environment_vm" "alma-minimal" {
   tags          = ["terraform"]
 
   clone {
-    vm_id = 9001
+    vm_id = 9000
   }
 
   cpu {
@@ -89,7 +89,7 @@ resource "proxmox_virtual_environment_vm" "alma-minimal" {
   }
 
   lifecycle {
-    ignore_changes = [started]
+    ignore_changes = [started, clone]
   }
 
 }
