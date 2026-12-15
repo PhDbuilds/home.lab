@@ -18,7 +18,7 @@ spec:
   upgrade:
     image: rancher/k3s-upgrade
   channel: https://update.k3s.io/v1-release/channels/stable
-  # M-F from 2-5am ETC
+  # Daily, 2-3am ET
   window:
     days:
       - monday
@@ -26,8 +26,10 @@ spec:
       - wednesday
       - thursday
       - friday
+      - saturday
+      - sunday
     startTime: 07:00
-    endTime: 10:00
+    endTime: 08:00
     timeZone: UTC
 ---
 # Client plan
@@ -52,7 +54,7 @@ spec:
   upgrade:
     image: rancher/k3s-upgrade
   channel: https://update.k3s.io/v1-release/channels/stable
-  # M-F from 2-5am ETC
+  # Daily, 2-3am ET
   window:
     days:
       - monday
@@ -60,6 +62,8 @@ spec:
       - wednesday
       - thursday
       - friday
+      - saturday
+      - sunday
     startTime: 07:00
-    endTime: 10:00
+    endTime: 08:00
     timeZone: UTC
