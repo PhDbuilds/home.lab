@@ -44,6 +44,12 @@
     name: k3s-selinux
     state: present
 
+- name: Allow containers to read host certificate files (system-upgrade-controller)
+  ansible.posix.seboolean:
+    name: container_read_certs
+    state: true
+    persistent: true
+
 - name: Check for a staged rpm-ostree deployment
   ansible.builtin.command: rpm-ostree status --json
   register: ostree_status
