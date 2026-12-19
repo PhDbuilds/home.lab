@@ -1,0 +1,68 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: harbor
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://helm.goharbor.io
+      chart: harbor
+      targetRevision: 1.20.0
+      helm:
+        values: |
+          externalURL: https://harbor.home.lab
+          expose:
+            tls:
+              certSource: secret
+              secret:
+                secretName: harbor-tls
+            ingress:
+              className: traefik
+              hosts:
+                core: harbor.home.lab
+              annotations:
+                cert-manager.io/cluster-issuer: step-ca
+          updateStrategy:
+            type: Recreate
+          persistence:
+            persistentVolumeClaim:
+              registry:
+                size: 20Gi
+          caSecretName: harbor-ca
+          existingSecretAdminPassword: harbor-secrets
+          existingSecretSecretKey: harbor-secrets
+          core:
+            existingSecret: harbor-secrets
+            existingXsrfSecret: harbor-secrets
+            secretName: harbor-secrets
+          jobservice:
+            existingSecret: harbor-secrets
+          registry:
+            existingSecret: harbor-secrets
+            credentials:
+              existingSecret: harbor-secrets
+          database:
+            type: external
+            external:
+              host: harbor-db-rw
+              username: harbor
+              existingSecret: harbor-db-app
+            maxIdleConns: 10
+            maxOpenConns: 50
+          # TODO: check node resources to see if there is headroom to enable this
+          trivy:
+            enabled: false
+    - repoURL: https://github.com/phdbuilds/home.lab.git
+      targetRevision: master
+      path: gitops/manifests/harbor
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: harbor
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - ServerSideApply=true
+      - CreateNamespace=true
