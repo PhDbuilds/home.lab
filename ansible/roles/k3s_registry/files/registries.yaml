@@ -1,0 +1,4 @@
+configs:
+  "harbor.home.lab":
+    tls:
+      ca_file: /etc/rancher/k3s/harbor-ca.crt
