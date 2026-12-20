@@ -77,6 +77,10 @@ data:
             icon: miniflux.svg
             href: "https://miniflux.home.lab/"
             description: News RSS Feed
+        - Atlas:
+            icon: mdi-wifi-marker.svg
+            href: "https://atlas.home.lab/"
+            description: Personal WiGLE Map
 
   widgets.yaml: |
     - kubernetes:
