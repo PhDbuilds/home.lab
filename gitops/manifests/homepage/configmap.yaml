@@ -51,6 +51,10 @@ data:
             icon: argo-cd.png
             href: https://argocd.home.lab/
             description: Prod Argo CD
+        - Harbor:
+            icon: harbor.svg
+            href: https://harbor.home.lab/
+            description: Prod Harbor Registry
     - Monitoring:
         - Grafana:
             icon: grafana.png
