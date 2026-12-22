@@ -22,7 +22,7 @@ spec:
     spec:
       containers:
         - name: atlas
-          image: "harbor.home.lab/apps/atlas:v1.3"
+          image: "harbor.home.lab/apps/atlas:v1.4"
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
