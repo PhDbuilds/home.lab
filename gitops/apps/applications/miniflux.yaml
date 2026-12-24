@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/phdbuilds/home.lab.git
+    repoURL: https://github.com/astr0nuat/home.lab.git
     targetRevision: master
     path: gitops/manifests/miniflux
   destination:

@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: "ghcr.io/phdbuilds/loganslibrary:main"
+          image: "ghcr.io/astr0nuat/loganslibrary:main"
           imagePullPolicy: IfNotPresent
           env:
             - name: DB_PASSWORD

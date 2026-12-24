@@ -2,7 +2,7 @@
 
 ## Please add your name to this list
 
-**PhDbuilds**: @PhDBuilds AKA Astronuat (pending...)
+**Astronuat**
 
 ## Branching
 

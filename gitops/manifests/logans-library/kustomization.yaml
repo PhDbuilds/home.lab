@@ -14,5 +14,5 @@ configMapGenerator:
       - schema.sql
 
 images:
-  - name: ghcr.io/phdbuilds/loganslibrary
+  - name: ghcr.io/astr0nuat/loganslibrary
     newTag: main

@@ -53,7 +53,7 @@ spec:
           # TODO: check node resources to see if there is headroom to enable this
           trivy:
             enabled: false
-    - repoURL: https://github.com/phdbuilds/home.lab.git
+    - repoURL: https://github.com/astr0nuat/home.lab.git
       targetRevision: master
       path: gitops/manifests/harbor
   destination:
